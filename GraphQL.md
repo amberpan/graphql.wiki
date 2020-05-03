@@ -37,6 +37,8 @@ implementation 'com.graphql-java-kickstart:graphql-spring-boot-starter:7.0.1'
 
 ***
 ## Defining the schema
+GraphQL works with schema definitions to serve client requests. Theses schemas have to be defined in files with extenstions `.graphqls` and can be present anywhere on the classpath. Spring boot automatically locates these schema files.
+
 ### Type Schema
 GraphQL queries work on schemas for an API. For example, below schema represents [Employee](https://github.com/amberpan/graphql/blob/master/src/main/java/com/sample/graphql/model/Employee.java) model.
 ````
