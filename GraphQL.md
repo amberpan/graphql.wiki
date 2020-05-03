@@ -1,5 +1,4 @@
 # GraphQL with Spring Boot
-%TOC%
 ***
 
 ## Introduction
