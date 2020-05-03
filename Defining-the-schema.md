@@ -9,7 +9,7 @@ type Employee {
     address: Address
 }
 ````
-Here, employeeId, firstName and address represents fields defined in Employee model. Address is a composite field which represents another type.
+Here, employeeId, firstName and address represents fields defined in Employee model. [Address](https://github.com/amberpan/graphql/blob/master/src/main/java/com/sample/graphql/model/Address.java) is a composite field which represents another type.
 ````
 type Address{
     city: String
@@ -54,5 +54,47 @@ Sample response:
             }
         }
     }
+}
+````
+
+### Mutation
+GraphQL also provides a way to modify data through Mutations. For example, below mutation allows user to add new employee to database/collection.
+````
+type Mutation{
+    addEmployee(employeeId: Int!, firstName: String!, lastName: String!, department: String): Employee
+}
+````
+
+Overall, with reference to above configuration, final schema file should look like 
+````
+#Schema definition to map query and mutation to respective definitions.
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+type Employee {
+    employeeId: Int!
+    firstName: String
+    lastName: String
+    department: String
+    address: Address
+}
+
+type Address{
+    city: String
+    state: String
+    country: String
+    zip: Int!
+}
+
+type Query{
+    employee(employeeId: Int): Employee
+    employeeByFirstName(firstName: String): [Employee]
+    city(city: String): Address
+}
+
+type Mutation{
+    addEmployee(employeeId: Int!, firstName: String!, lastName: String!, department: String): Employee
 }
 ````
